@@ -182,7 +182,7 @@ abstract class BladeComponent extends IlluminateComponent
     private function resolveExtraProperties(): array
     {
         return self::$extraPropertiesCache[static::class]
-            ??= self::settableProperties(static::class);
+            ??= $this->settableProperties(static::class);
     }
 
     /**
@@ -196,7 +196,7 @@ abstract class BladeComponent extends IlluminateComponent
      * @param  class-string  $class
      * @return list<array{name: string, kebab: string, type: ?string}>
      */
-    private static function settableProperties(string $class): array
+    private function settableProperties(string $class): array
     {
         $properties = [];
 

@@ -2,7 +2,6 @@
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
-use Rector\Php83\Rector\ClassMethod\AddOverrideAttributeToOverriddenMethodsRector;
 use RectorLaravel\Rector\Class_\UnifyModelDatesWithCastsRector;
 use RectorLaravel\Rector\FuncCall\RemoveDumpDataDeadCodeRector;
 use RectorLaravel\Rector\MethodCall\EloquentWhereRelationTypeHintingParameterRector;
@@ -27,22 +26,10 @@ return RectorConfig::configure()
         cacheDirectory: __DIR__.'/.rector_cache',
     )
     ->withPaths([
+        __DIR__.'/routes',
         __DIR__.'/src',
     ])
-
-    // Up from PHP 5.3 to 8.4
-    // ->withPhpSets()
-
-    // only PHP 8.4
-    ->withPhpSets(php84: true)
-
-    ->withSkip([
-        // Cet attribut natif PHP n'est pas très utile ;
-        // mieux vaux se baser sur de l'analyse statique
-        // En plus, lors de la rédaction de ce message,
-        // la règle fonctionne mal, elle est buguée...
-        AddOverrideAttributeToOverriddenMethodsRector::class,
-    ])
+    ->withPhpSets()
     ->withRules([
         EloquentWhereRelationTypeHintingParameterRector::class,
         EloquentWhereTypeHintClosureParameterRector::class,
@@ -63,6 +50,17 @@ return RectorConfig::configure()
         codeQuality: true,
         codingStyle: true,
         typeDeclarations: true,
-        instanceOf: true,
-        earlyReturn: true,
+
+        typeDeclarationDocblocks: false,
+        privatization: false,
+        naming: false,
+        namedArgs: false,
+        carbon: false,
+        rectorPreset: false,
+        phpunitCodeQuality: false,
+        phpunitNarrowAsserts: false,
+        phpunitMockToStub: false,
+        doctrineCodeQuality: false,
+        symfonyCodeQuality: false,
+        symfonyConfigs: false,
     );

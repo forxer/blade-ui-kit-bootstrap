@@ -221,18 +221,18 @@ was removed in 3.3.0, together with that dev dependency: do not reintroduce it.
 
 ### Rector Configuration
 
-The project uses Rector (rector.php) with:
-- PHP 8.4 target
+The project uses Rector (rector.php), following the shared AXN template (Redmine #27537), with:
+- PHP sets matching the `php` constraint of `composer.json` (`withPhpSets()` without arguments)
 - Laravel-specific refactoring rules
-- Strict type declarations enabled
-- Code quality and early return patterns
+- Prepared sets: dead code, code quality, coding style, type declarations (the others disabled)
+- Paths: `routes/` and `src/`
 
 ### Pint Configuration
 
 Uses Laravel preset (pint.json) with custom rules:
 - Native function invocation for compiler optimized functions
 - Blank lines before control structures
-- Named class braces required, anonymous class braces disabled
+- `new_with_parentheses`: parentheses required for named classes (`new Foo()`), not for anonymous classes
 
 ## Localization
 

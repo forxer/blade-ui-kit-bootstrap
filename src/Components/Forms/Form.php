@@ -25,9 +25,7 @@ class Form extends BladeComponent
     ) {
         $this->validFormMethod();
 
-        if ($this->novalidate === null) {
-            $this->novalidate = $this->config('all_forms_with_novalidate');
-        }
+        $this->novalidate ??= $this->config('all_forms_with_novalidate');
     }
 
     public function viewName(): ?string

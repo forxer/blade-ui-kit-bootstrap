@@ -5,7 +5,7 @@ declare(strict_types=1);
 use BladeUIKitBootstrap\Tests\Fixtures\HydrationProbe;
 
 it('lists only the public properties a tag can set', function () {
-    $probe = new HydrationProbe;
+    $probe = new HydrationProbe();
 
     $method = new ReflectionMethod($probe, 'resolveExtraProperties');
 
@@ -20,7 +20,7 @@ it('lists only the public properties a tag can set', function () {
 });
 
 it('hydrates the extra properties from camelCase and kebab-case attributes', function () {
-    $probe = new HydrationProbe;
+    $probe = new HydrationProbe();
 
     $probe->withAttributes([
         'label' => 'Save',

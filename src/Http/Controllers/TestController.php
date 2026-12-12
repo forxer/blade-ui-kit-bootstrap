@@ -37,7 +37,7 @@ class TestController extends Controller
      */
     private function registerDefaultComponents(): void
     {
-        $defaultComponents = (new DefaultComponents())->components;
+        $defaultComponents = new DefaultComponents()->components;
 
         foreach ($defaultComponents as $alias => $component) {
             Blade::component($component, $alias);
