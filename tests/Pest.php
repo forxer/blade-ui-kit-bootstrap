@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use BladeUIKitBootstrap\Tests\LivewireTestCase;
 use BladeUIKitBootstrap\Tests\TestCase;
 use Dom\Element;
 use Dom\HTMLDocument;
@@ -11,6 +12,7 @@ use Illuminate\Support\ViewErrorBag;
 use Illuminate\View\ViewException;
 
 uses(TestCase::class)->in('Feature', 'Unit');
+uses(LivewireTestCase::class)->in('Livewire');
 
 /**
  * First element matching the selector, as a browser would parse the markup.
