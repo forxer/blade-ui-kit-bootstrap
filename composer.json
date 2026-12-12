@@ -29,7 +29,11 @@
         "driftingly/rector-laravel": "^2.7.3",
         "rector/rector": "^2.9.4",
         "pestphp/pest": "^3.8.7",
-        "orchestra/testbench": "^10.0 || ^11.4"
+        "orchestra/testbench": "^10.0 || ^11.4",
+        "livewire/livewire": "^3.6 || ^4.0"
+    },
+    "suggest": {
+        "livewire/livewire": "Lets the form components infer their name from wire:model, and the form submit through wire:submit (^3.6 || ^4.0)"
     },
     "autoload": {
         "psr-4": {

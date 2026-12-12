@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 use BladeUIKitBootstrap\Tests\Fixtures\Bootstrap4;
-use Dom\Element;
-use Dom\HTMLDocument;
 use Illuminate\Support\Facades\Blade;
 
 /*
@@ -38,23 +36,6 @@ dataset('buttons with a confirmation', [
     'form button' => ['form-button url="/x"'],
     'copy button' => ['btn-copy string="x"'],
 ]);
-
-/**
- * First element matching the selector, as a browser would parse the markup.
- */
-function firstElementOf(string $html, string $selector): Element
-{
-    $document = HTMLDocument::createFromString(
-        '<!doctype html><html><body>'.$html.'</body></html>',
-        LIBXML_NOERROR,
-    );
-
-    $element = $document->querySelector($selector);
-
-    expect($element)->not->toBeNull("No element matches {$selector}");
-
-    return $element;
-}
 
 const HOSTILE_NAME = '<img src=x onerror=alert(1)>';
 
