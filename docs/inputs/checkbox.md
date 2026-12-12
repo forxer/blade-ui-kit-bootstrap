@@ -32,7 +32,7 @@ Attributes
 
 ### Required Attributes
 
-- **name** (string): The input name attribute
+- **name** (string): The input name attribute (optional when the tag carries `wire:model`, see [Livewire](../livewire.md))
 - **label** (string): The checkbox label text (supports HTML)
 
 ### Optional Attributes
@@ -327,6 +327,21 @@ The component integrates with Laravel's validation system:
     <x-error field="agree" />
 </div>
 ```
+
+With Livewire
+-------------
+
+The `name` attribute is optional when the tag carries a `wire:model` attribute (or one of its modifiers, such as `wire:model.live`): it is taken from the model. The `id` and the validation error key follow, and `old()` is not read.
+
+```blade
+<div class="form-check">
+    <x-checkbox wire:model="agree" label="I agree to the terms" />
+</div>
+```
+
+This renders a field named `agree` with `id="agree"`. See [Livewire](../livewire.md) for the details.
+
+Instantiating the component directly, without a name, requires an explicit `name: null`: the constructor parameter is nullable but has no default value, because required parameters follow it.
 
 *For more information about HTML checkbox input attributes and behavior, see the reference below.*
 

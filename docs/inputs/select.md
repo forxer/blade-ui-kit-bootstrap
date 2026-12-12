@@ -194,4 +194,15 @@ When using the `options` attribute, you can add a placeholder option:
 
 This will add a hidden empty option at the beginning of the select.
 
+With Livewire
+-------------
+
+The `name` attribute is optional when the tag carries a `wire:model` attribute (or one of its modifiers, such as `wire:model.live`): it is taken from the model. The `id` and the validation error key follow.
+
+```blade
+<x-select wire:model="country" :options="$countries" />
+```
+
+This renders a field named `country` with `id="country"`. See [Livewire](../livewire.md) for the details.
+
 [Reference on MDN, especially for attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select)

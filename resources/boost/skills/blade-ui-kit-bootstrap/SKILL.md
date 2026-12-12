@@ -25,6 +25,13 @@ metadata:
 {{-- Upload de fichier --}}
 <x-form :action="route('posts.store')" has-files>...</x-form>
 
+{{-- Livewire (facultatif) : name déduit de wire:model*, action inutile sous wire:submit* --}}
+<x-form wire:submit="save">
+    <x-label for="form.email">Email</x-label>
+    <x-text wire:model.live="form.email" />
+    <x-error field="form.email" />
+</x-form>
+
 {{-- Bouton de suppression avec confirmation --}}
 <x-btn-delete
     :url="route('posts.destroy', $post)"

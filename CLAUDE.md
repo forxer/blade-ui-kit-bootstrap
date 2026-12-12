@@ -118,6 +118,7 @@ Located in `src/Concerns/`:
 - **BtnIcons:** Manages icon formatting for buttons (start/end icons)
 - **CanHaveErrors:** Integrates with Laravel's validation error bags
 - **FormMethod:** Handles HTTP method spoofing for forms (PUT, PATCH, DELETE)
+- **WireModel:** Infers the field name from the first `wire:model*` attribute when `name` is omitted (`resolveFieldName()`), and exposes `$hasWireModel`
 
 ### Extra Properties Hydration
 
@@ -128,6 +129,16 @@ All public class properties not in the constructor are automatically hydrated fr
 - **Performance:** Reflection results cached per class via `resolveExtraProperties()` and `$extraPropertiesCache`
 - **Filter:** Properties with `private(set)` or `protected(set)` visibility are skipped (not settable from outside)
 - **Documentation:** See the "Adding Custom Properties" section in `docs/extending-components.md`
+- **Hooks scope:** `onAttributesSet()` and `initAttributes()` run for every component, including those without any settable property (`form`, `label`, `error`, the fields)
+
+### Livewire
+
+Livewire is optional (`suggest` in `composer.json`, `require-dev` for the tests). Invariant: an application without Livewire works as before, and a tag without `wire:model*` or `wire:submit*` renders the same HTML.
+
+- No Livewire class, directive or macro in `src/` nor in `resources/views/`: attributes are read with `$this->attributes->whereStartsWith('wire:model')`, never with `$attributes->wire()`
+- Guards in `tests/Unit/NoLivewireDependencyTest.php`
+- Livewire tests live in `tests/Livewire` and extend `LivewireTestCase`; they are skipped when Livewire is not installed
+- User documentation: `docs/livewire.md`
 
 ### Artisan Commands
 

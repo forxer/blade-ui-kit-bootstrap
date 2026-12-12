@@ -49,6 +49,26 @@ This will output the following HTML:
 </form>
 ```
 
+### With Livewire
+
+The `action` attribute is optional when the tag carries a `wire:submit` attribute (or one of its modifiers):
+
+```blade
+<x-form wire:submit="save">
+    Form fields...
+</x-form>
+```
+
+This will output the following HTML, without `method`, `action`, CSRF token nor `_method` field:
+
+```html
+<form novalidate wire:submit="save">
+    Form fields...
+</form>
+```
+
+A form with both `action` and `wire:submit` keeps its full markup. See [Livewire](./livewire.md).
+
 ### HTTP method
 
 By default a `POST` HTTP method will be set. Of course, you can customize this. Accepted methods are `GET`, `POST`, `PUT`, `PATCH` and `DELETE`; any other value throws an `InvalidArgumentException`:

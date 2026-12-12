@@ -1,6 +1,41 @@
 Upgrade
 =======
 
+From 3.3.x to 3.4.0
+-------------------
+
+### Nothing to do in most applications
+
+If your application does not use Livewire, does not extend a form component and did not publish
+the package views, there is nothing to do. The version number is a proposal.
+
+### If you use Livewire in a form
+
+Fields can carry `wire:model*` without a `name`, and `form` can carry `wire:submit*` without an
+`action`. See [Livewire](docs/livewire.md).
+
+### Published views
+
+Publish `forms/form` and `forms/inputs/textarea` again (or port the change) to get the Livewire
+behaviour. With the old published views nothing breaks: the form keeps its full markup under
+`wire:submit`, and the textarea keeps reading the old input.
+
+### If you extend a field, `form`, `label` or `error`
+
+- `onAttributesSet()` and `initAttributes()` now run in a subclass of a field, of `form`, of
+  `label` or of `error`: a hook written there was ignored and now runs.
+- The `name` property of the fields and the `action` property of `form` can no longer be written
+  from outside the class (`public protected(set)`). Reading them and redeclaring them in a
+  subclass still work. Their constructor parameter is nullable.
+
+### Behaviour changes
+
+- A field without `name` and a form without `action` now throw an `InvalidArgumentException`
+  naming the component, where the container used to throw.
+- A field that already carried both `name` and `wire:model*` no longer reads the old input
+  (`old()`): Livewire sets the value.
+
+
 From 3.2.x to 3.3.0
 -------------------
 

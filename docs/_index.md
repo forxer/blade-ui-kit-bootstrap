@@ -19,6 +19,7 @@ Features
 - **Interactive test pages** - Browse all components with live examples and code snippets
 - **Translation support** - Works seamlessly with Laravel's localization
 - **Action buttons** - Pre-configured buttons for common CRUD operations
+- **Livewire** - Fields and forms work inside Livewire components with `wire:model` and `wire:submit` (Livewire stays optional)
 
 Requirements
 ------------
@@ -52,6 +53,7 @@ Documentation
 - [Bootstrap version](./bootstrap-version.md)
 - [Extending Components](./extending-components.md)
 - [Testing Pages](./testing-pages.md)
+- [Livewire](./livewire.md)
 - [Forms](./forms.md)
 - [Alerts](./alerts.md)
 - [Badges](./badges.md)

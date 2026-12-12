@@ -294,6 +294,8 @@ protected function onAttributesSet(): void
 
 The hook runs for every component, including those that have no settable property (`form`, `label`, `error` and the form fields), since 3.4.0.
 
+On a field, the name inferred from `wire:model*` is resolved after `onAttributesSet()`: inside the hook, `$this->name` is still empty when the tag has no `name`, and a name assigned there is not used.
+
 ### `viewName()`
 
 Controls which view is rendered. Return `null` to hide the component, or a view name to render it.

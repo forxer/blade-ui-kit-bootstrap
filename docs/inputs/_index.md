@@ -77,4 +77,12 @@ If you need to pass a plain string directly, you must do it this way:
     <x-input name="first_name" :value="'John'" />
 ```
 
+With Livewire, `name` is optional when the tag carries a `wire:model` attribute (the `hidden` component excepted):
+
+```blade
+<x-input wire:model="first_name" />
+```
+
+See [Livewire](../livewire.md).
+
 [Reference on MDN, especially for attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)

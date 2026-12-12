@@ -1,6 +1,42 @@
 CHANGELOG
 =========
 
+3.4.0 (unreleased)
+------------------
+
+### Added
+
+- **Livewire support for the form fields**: `name` is optional on `input`, `text`, `email`,
+  `password`, `date`, `time`, `textarea`, `select`, `checkbox` and `radio` when the tag carries a
+  `wire:model*` attribute. The name, the default `id` and the error key come from it, and the
+  old input is not read. See [Livewire](docs/livewire.md).
+- **Livewire support for the form**: `action` is optional on `form` when the tag carries a
+  `wire:submit*` attribute. The form is then rendered without `method`, `action`, CSRF token nor
+  method spoofing.
+- `livewire/livewire` is only suggested: nothing changes for an application without Livewire.
+
+### Changed
+
+- `onAttributesSet()` and `initAttributes()` now run on every component. They were skipped on the
+  components without any settable property (`form`, `label`, `error` and the fields): a hook
+  defined in a subclass of one of them now runs.
+- A field without `name` and a form without `action` now fail with an `InvalidArgumentException`
+  naming the component, instead of a container exception.
+- The `name` property of the field components and the `action` property of `form` are now
+  `public protected(set)`: they are still readable, and a subclass can still redeclare them, but
+  they can no longer be written from outside the class. Their constructor parameter is nullable
+  (`null` means "attribute omitted").
+- A field that carries both `name` and `wire:model*` no longer reads the old input (`old()`):
+  Livewire sets the value.
+- Published views: publish `forms/form` and `forms/inputs/textarea` again to get the Livewire
+  behaviour.
+
+### Fixed
+
+- `CanHaveErrors` no longer keeps the view factory in a static cache: a component reads the error
+  bag of the current application (long-running processes, tests).
+
+
 3.3.1 (2026-12-12)
 ------------------
 

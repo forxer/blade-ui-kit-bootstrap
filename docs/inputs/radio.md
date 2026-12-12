@@ -44,7 +44,7 @@ Attributes
 
 ### Required Attributes
 
-- **name** (string): The input name attribute (same for all radios in a group)
+- **name** (string): The input name attribute, the same for all radios in a group (optional when the tag carries `wire:model`, see [Livewire](../livewire.md))
 - **value** (string): The radio button value (unique for each option)
 - **label** (string): The radio button label text (supports HTML)
 
@@ -453,6 +453,21 @@ Key Differences from Checkbox
 - **Selection:** Only one radio can be selected per group
 - **ID generation:** Automatically generates unique IDs as `{name}-{value}` to avoid conflicts
 - **Checked logic:** Compares the `value` attribute against the checked parameter or old value
+
+With Livewire
+-------------
+
+The `name` attribute is optional when the tag carries a `wire:model` attribute (or one of its modifiers, such as `wire:model.live`): it is taken from the model. The `id` and the validation error key follow, and `old()` is not read.
+
+```blade
+<div class="form-check">
+    <x-radio wire:model="plan" value="pro" label="Pro" />
+</div>
+```
+
+This renders a field named `plan` with `id="plan-pro"`. See [Livewire](../livewire.md) for the details.
+
+Instantiating the component directly, without a name, requires an explicit `name: null`: the constructor parameter is nullable but has no default value, because required parameters follow it.
 
 *For more information about HTML radio input attributes and behavior, see the reference below.*
 
