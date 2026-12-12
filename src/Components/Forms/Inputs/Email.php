@@ -7,7 +7,7 @@ namespace BladeUIKitBootstrap\Components\Forms\Inputs;
 class Email extends Input
 {
     public function __construct(
-        string $name,
+        ?string $name = null,
         ?string $value = null,
         ?string $id = null,
         ?string $errorBag = null,

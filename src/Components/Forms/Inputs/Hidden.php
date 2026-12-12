@@ -19,6 +19,12 @@ class Hidden extends Input
         );
     }
 
+    /**
+     * The view does not write the attribute bag: a `wire:model` would not be rendered,
+     * so the field name is never inferred from it.
+     */
+    protected function initAttributes(): void {}
+
     public function viewName(): ?string
     {
         return 'components.forms.inputs.hidden';
