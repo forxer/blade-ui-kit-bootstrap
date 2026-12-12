@@ -53,8 +53,7 @@ it('finds the errors of the inferred name', function (string $tag) {
     $input = firstElementOf(Blade::render($tag), 'input');
 
     expect($input->classList->contains('is-invalid'))->toBeTrue()
-        // The checkbox and radio views escape the whole attribute, so the value comes back quoted (existing behaviour).
-        ->and(trim($input->getAttribute('aria-describedby'), '"'))->toBe('validation-form.agree-feedback');
+        ->and($input->getAttribute('aria-describedby'))->toBe('validation-form.agree-feedback');
 })->with([
     'checkbox' => ['<x-checkbox wire:model="form.agree" label="Agree" />'],
     'radio' => ['<x-radio wire:model="form.agree" value="yes" label="Yes" />'],

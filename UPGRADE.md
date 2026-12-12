@@ -20,6 +20,10 @@ Publish `forms/form` and `forms/inputs/textarea` again (or port the change) to g
 behaviour. With the old published views nothing breaks: the form keeps its full markup under
 `wire:submit`, and the textarea keeps reading the old input.
 
+Publish `forms/inputs/checkbox` and `forms/inputs/radio` again too: their `aria-describedby`
+attribute was written with encoded quotes and did not point to the error message. With the old
+published views the attribute stays broken, as it was.
+
 ### If you extend a field, `form`, `label` or `error`
 
 - `onAttributesSet()` and `initAttributes()` now run in a subclass of a field, of `form`, of

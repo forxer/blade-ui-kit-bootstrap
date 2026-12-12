@@ -4,7 +4,7 @@
     id="{{ $id }}"
     value="{{ $value }}"
     @checked($isChecked)
-    {{ $hasErrors ? 'aria-describedby="validation-' . $name . '-feedback"' : '' }}
+    {!! $hasErrors ? 'aria-describedby="validation-' . e($name) . '-feedback"' : '' !!}
     {{ $attributes->class([
         'custom-control-input',
         'is-invalid' => $hasErrors,

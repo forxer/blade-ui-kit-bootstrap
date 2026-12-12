@@ -35,6 +35,9 @@ CHANGELOG
 
 - `CanHaveErrors` no longer keeps the view factory in a static cache: a component reads the error
   bag of the current application (long-running processes, tests).
+- `checkbox` and `radio`: the `aria-describedby` attribute of an invalid field was written with
+  encoded quotes, so it did not point to the error message. It now links the field to its
+  `<x-error>`. Published views: publish `forms/inputs/checkbox` and `forms/inputs/radio` again.
 
 
 3.3.1 (2026-12-12)
