@@ -10,7 +10,7 @@ Requirements
 ------------
 
 - PHP 8.4 or higher
-- Laravel 12
+- Laravel 12 or 13
 - [Bootstrap](https://getbootstrap.com/) 4 or 5
 
 Install the package by using Composer:
