@@ -7,7 +7,7 @@ From 3.3.x to 3.4.0
 ### Nothing to do in most applications
 
 If your application does not use Livewire, does not extend a form component and did not publish
-the package views, there is nothing to do. The version number is a proposal.
+the package views, there is nothing to do.
 
 ### If you use Livewire in a form
 
