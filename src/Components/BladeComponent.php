@@ -75,10 +75,6 @@ abstract class BladeComponent extends IlluminateComponent
     {
         parent::withAttributes($attributes);
 
-        if ($this->resolveExtraProperties() === []) {
-            return $this;
-        }
-
         $this->hydrateExtraProperties();
         $this->onAttributesSet();
         $this->initAttributes();

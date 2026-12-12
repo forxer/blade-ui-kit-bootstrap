@@ -251,8 +251,8 @@ class PhoneInput extends Text
         // Add phone-specific attributes
         $this->type = 'tel';
 
-        // Set default placeholder for phone inputs
-        $this->placeholder ??= '+1 (555) 123-4567';
+        // Set a default placeholder: an attribute written on the tag wins
+        $this->attributes = $this->attributes->merge(['placeholder' => '+1 (555) 123-4567']);
     }
 }
 ```
@@ -291,6 +291,8 @@ protected function onAttributesSet(): void
     $this->text ??= 'Custom Text';
 }
 ```
+
+The hook runs for every component, including those that have no settable property (`form`, `label`, `error` and the form fields), since 3.4.0.
 
 ### `viewName()`
 
