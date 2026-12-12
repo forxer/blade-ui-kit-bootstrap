@@ -19,14 +19,11 @@ trait CanHaveErrors
 
     /**
      * ViewFactory instance for accessing shared error bags.
-     * Uses property hook with static cache for singleton-like behavior.
+     * Resolved from the container on every read, never cached: in a process that
+     * rebuilds the application, a cached factory would expose the error bag of the first one.
      */
     private ViewFactory $viewFactory {
-        get {
-            static $instance = null;
-
-            return $instance ??= resolve(ViewFactory::class);
-        }
+        get => resolve(ViewFactory::class);
     }
 
     public function messages(): array
