@@ -6,20 +6,31 @@ namespace BladeUIKitBootstrap\Components\Forms\Inputs;
 
 use BladeUIKitBootstrap\Components\BladeComponent;
 use BladeUIKitBootstrap\Concerns\CanHaveErrors;
+use BladeUIKitBootstrap\Concerns\WireModel;
 use Illuminate\Support\Collection;
 
 class Select extends BladeComponent
 {
     use CanHaveErrors;
+    use WireModel;
+
+    public protected(set) string $name = '';
 
     public private(set) string $id;
 
     public private(set) array $options;
 
     /**
-     * @param  string  $name  Field `name` attribute (also the default `id`).
+     * Constructor state kept for initAttributes(), which runs once the attribute bag is known.
+     */
+    private bool $nameGiven;
+
+    private bool $idGiven;
+
+    /**
+     * @param  string|null  $name  Field `name` attribute (also the default `id`). When omitted, taken from `wire:model*`.
      * @param  array<array-key, mixed>|Collection|null  $options  Options to render; nested arrays/collections become optgroups.
-     * @param  string|array|null  $selected  Currently selected value(s) (overridden by `old($name)` when present).
+     * @param  string|array|null  $selected  Currently selected value(s) (overridden by `old($name)` when present; the old input is not read when the tag carries `wire:model*`).
      * @param  string|null  $placeholder  Optional placeholder option shown first.
      * @param  string  $labelAttribute  Attribute used as the option label. Defaults to `name`.
      * @param  string  $valueAttribute  Attribute used as the option value. Defaults to `id`.
@@ -27,7 +38,7 @@ class Select extends BladeComponent
      * @param  string|null  $errorBag  Name of the validation error bag to use.
      */
     public function __construct(
-        public string $name,
+        ?string $name = null,
         array|Collection|null $options = null,
         public string|array|null $selected = null,
         public ?string $placeholder = null,
@@ -36,9 +47,24 @@ class Select extends BladeComponent
         ?string $id = null,
         ?string $errorBag = null
     ) {
-        $this->id = $id ?? $name;
+        $this->name = $name ?? '';
+        $this->nameGiven = $name !== null;
+        $this->idGiven = $id !== null;
+
+        $this->id = $id ?? $this->name;
         $this->options = $this->normalizeOptions($options, $labelAttribute, $valueAttribute);
-        $this->bootCanHaveErrors($name, $errorBag);
+        $this->bootCanHaveErrors($this->name, $errorBag);
+    }
+
+    protected function initAttributes(): void
+    {
+        $this->name = $this->resolveFieldName($this->nameGiven ? $this->name : null);
+
+        if (! $this->idGiven) {
+            $this->id = $this->name;
+        }
+
+        $this->bootCanHaveErrors($this->name);
     }
 
     /**
@@ -96,7 +122,7 @@ class Select extends BladeComponent
 
     public function isSelected(string|array|null $value): bool
     {
-        $selected = old($this->name, $this->selected);
+        $selected = $this->hasWireModel ? $this->selected : old($this->name, $this->selected);
 
         if (\is_array($selected)) {
             return \in_array($value, $selected, true);

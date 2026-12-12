@@ -6,4 +6,4 @@
         'form-control',
         'is-invalid' => $hasErrors,
     ]) }}
->{{ old($name, $slot) }}</textarea>
+>{{ $hasWireModel ? $slot : old($name, $slot) }}</textarea>
