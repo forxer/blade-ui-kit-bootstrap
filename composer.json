@@ -21,16 +21,15 @@
     },
     "require": {
         "php": "^8.4",
-        "forxer/blade-components-reflection": "^1.0",
         "forxer/generic-term-translations-for-laravel": "^2.0",
         "laravel/framework": "^12.0 || ^13.0"
     },
     "require-dev": {
-        "laravel/pint": "^1.29.3",
-        "driftingly/rector-laravel": "^2.5.0",
-        "rector/rector": "^2.5.4",
+        "laravel/pint": "^1.32.3",
+        "driftingly/rector-laravel": "^2.7.3",
+        "rector/rector": "^2.9.4",
         "pestphp/pest": "^3.8.7",
-        "orchestra/testbench": "^10.0 || ^11.1"
+        "orchestra/testbench": "^10.0 || ^11.4"
     },
     "autoload": {
         "psr-4": {

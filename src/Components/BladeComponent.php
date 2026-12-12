@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace BladeUIKitBootstrap\Components;
 
-use Forxer\BladeComponentsReflection\AttributeReflector;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Str;
 use Illuminate\View\Component as IlluminateComponent;
+use ReflectionClass;
 use ReflectionException;
+use ReflectionNamedType;
 use ReflectionProperty;
 
 abstract class BladeComponent extends IlluminateComponent
@@ -180,7 +182,43 @@ abstract class BladeComponent extends IlluminateComponent
     private function resolveExtraProperties(): array
     {
         return self::$extraPropertiesCache[static::class]
-            ??= AttributeReflector::settableProperties(static::class);
+            ??= self::settableProperties(static::class);
+    }
+
+    /**
+     * List the public properties of a component class that a tag attribute can set.
+     *
+     * Includes inherited properties (parent classes, traits). Excludes static and
+     * promoted properties, asymmetric-visibility setters (`private(set)`,
+     * `protected(set)`), which cannot be set from outside, and the public
+     * properties of Illuminate\View\Component itself.
+     *
+     * @param  class-string  $class
+     * @return list<array{name: string, kebab: string, type: ?string}>
+     */
+    private static function settableProperties(string $class): array
+    {
+        $properties = [];
+
+        foreach (new ReflectionClass($class)->getProperties(ReflectionProperty::IS_PUBLIC) as $property) {
+            if ($property->isStatic()
+                || $property->isPromoted()
+                || $property->isPrivateSet()
+                || $property->isProtectedSet()
+                || $property->getDeclaringClass()->getName() === IlluminateComponent::class) {
+                continue;
+            }
+
+            $type = $property->getType();
+
+            $properties[] = [
+                'name' => $property->getName(),
+                'kebab' => Str::kebab($property->getName()),
+                'type' => $type instanceof ReflectionNamedType ? $type->getName() : null,
+            ];
+        }
+
+        return $properties;
     }
 
     public static function flushCache(): void

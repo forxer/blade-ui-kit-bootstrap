@@ -204,12 +204,15 @@ The package provides Laravel Boost integration assets in `resources/boost/`:
 
 **Important:** These files must be kept up to date when components, configuration keys, or usage patterns change. When adding, renaming, or removing components or config options, update the corresponding Boost assets accordingly.
 
-### Attribute Reflection Dependency
+### Attribute Reflection
 
-`forxer/blade-components-reflection` is a plain `require` in `composer.json`:
-`BladeComponent::withAttributes()` calls
-`Forxer\BladeComponentsReflection\AttributeReflector::settableProperties()` at runtime to find the
-public properties a tag can set (see `src/Components/BladeComponent.php`).
+`BladeComponent::settableProperties()` finds the public properties a tag can set: static and
+promoted properties, `private(set)`/`protected(set)` setters and the properties of
+`Illuminate\View\Component` are excluded. `resolveExtraProperties()` caches the result per class,
+and `tests/Unit/ExtraPropertiesTest.php` pins the list.
+
+This code used to come from the `forxer/blade-components-reflection` dependency, removed in 3.3.1:
+do not reintroduce it.
 
 The IDE metadata generator (`blade-ui-kit-bs:ide`, built on `forxer/blade-components-ide-helper`)
 was removed in 3.3.0, together with that dev dependency: do not reintroduce it.

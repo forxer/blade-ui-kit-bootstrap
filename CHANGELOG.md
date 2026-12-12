@@ -1,6 +1,17 @@
 CHANGELOG
 =========
 
+3.3.1 (unreleased)
+------------------
+
+### Removed
+
+- **`forxer/blade-components-reflection` dependency**: `BladeComponent` now finds by itself the
+  public properties a tag can set. Nothing changes at runtime. An application that calls
+  `Forxer\BladeComponentsReflection\AttributeReflector` without requiring that package must now
+  require it.
+
+
 3.3.0 (2026-11-06)
 ------------------
 
