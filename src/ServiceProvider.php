@@ -13,12 +13,15 @@ class ServiceProvider extends BaseServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../config/blade-ui-kit-bootstrap.php', 'blade-ui-kit-bootstrap');
+
+        $this->app->singleton(Scripts::class, fn (): Scripts => new Scripts(__DIR__.'/../resources/js/blade-ui-kit-bootstrap.js'));
     }
 
     public function boot(): void
     {
         $this->bootResources();
         $this->bootBladeComponents();
+        $this->loadRoutesFrom(__DIR__.'/../routes/script.php');
         $this->bootTestRoutes();
 
         if ($this->app->runningInConsole()) {
@@ -46,6 +49,8 @@ class ServiceProvider extends BaseServiceProvider
             foreach (config('blade-ui-kit-bootstrap.components', []) as $alias => $component) {
                 $blade->component($component, $alias, $prefix);
             }
+
+            $blade->directive('bladeUiKitBsScripts', fn (): string => '<?php echo app('.Scripts::class.'::class)->render(); ?>');
         });
     }
 
