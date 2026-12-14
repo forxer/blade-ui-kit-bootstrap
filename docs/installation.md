@@ -70,7 +70,7 @@ The confirmation modal and the copy button share one JavaScript file, hand-writt
 | The `@bladeUiKitBsScripts` directive (recommended) | The script tag is always in the page, so a component that appears later (Livewire, AJAX fragment) works |
 | The `blade-ui-kit-bs-scripts` stack only | The first component that needs the script pushes it, inline, once. The script is in the page only if the first render contains such a component |
 | The directive and the stack | The script reaches the page twice when a component pushed it (the tag and the inline script), and runs once |
-| Neither | No script: the confirmation and the copy button do nothing |
+| Neither | No script: a `confirm` button acts without confirmation, and the copy button does nothing |
 
 The directive renders a `<script>` tag that points to a route of the package (`GET /blade-ui-kit-bs/script`, named `blade-ui-kit-bs.script`). The browser caches the response for a year: the URL carries a fingerprint (`?id=...`) that changes with the file, so a package update is fetched again. The route has no middleware, so it sets no cookie and works without a session.
 

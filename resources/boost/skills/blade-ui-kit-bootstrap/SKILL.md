@@ -127,7 +127,8 @@ un composant apparu après le premier rendu (Livewire, fragment AJAX) fonctionne
 Sans elle, les composants poussent le même script, en ligne, dans la pile `blade-ui-kit-bs-scripts` :
 rien ne change pour une application qui ne la pose pas. Après une mise à jour du package, reconstruire le
 cache des routes (`php artisan route:cache`) ; tant que la route est inconnue, la directive écrit le
-script en ligne.
+script en ligne. Après la mise à jour, lancer aussi `php artisan view:clear` : les vues compilées du
+package peuvent rester périmées et pousser l'ancien script en ligne.
 
 Confirmation (`data-buk-confirm`) : redemandée à chaque clic, « Oui » ferme la modale. Elle annule
 l'action par défaut du navigateur et rien d'autre : elle ne retient pas un `wire:click`.

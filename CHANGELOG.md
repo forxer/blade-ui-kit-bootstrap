@@ -19,6 +19,8 @@ CHANGELOG
   `@stack('blade-ui-kit-bs-scripts')`. With the directive, a component that appears after the
   first render (Livewire, AJAX fragment) works. Without it nothing changes: the components still
   push the script, inline, to the stack. See [Installation](docs/installation.md).
+- The package now always registers a public route without middleware, `GET /blade-ui-kit-bs/script`
+  (named `blade-ui-kit-bs.script`), even when the directive is not used.
 - The copy button carries its feedback messages in `data-buk-copy-success` and
   `data-buk-copy-error`.
 

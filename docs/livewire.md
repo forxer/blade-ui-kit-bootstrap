@@ -86,4 +86,4 @@ Not covered yet
 The buttons with `confirm`, `form-button` and the modals are not yet adapted to be rendered inside a Livewire component:
 
 - `confirm` does not hold back a `wire:click`: the Livewire action runs on the first click, confirmed or not. The confirmation only cancels the browser's default action.
-- Inside a Livewire component, the confirmation modal is not rendered after the first render. A `confirm` button that appears then is blocked, with an error in the console, until its modal is in the page.
+- Inside a Livewire component, the confirmation modal is not rendered after the first render. A `confirm` button rendered or re-rendered by a Livewire update points to a modal that is not in the page: its default action is cancelled and an error is logged.
