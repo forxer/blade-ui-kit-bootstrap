@@ -144,5 +144,134 @@
     // Kept for views and applications that still call it: the listener below handles every trigger.
     window.askConfirm = function () {};
 
+    const FEEDBACK_DELAY = 2000;
+
+    let tooltipWarned = false;
+    const feedbackTimers = new WeakMap(); // button -> timeout id
+
+    // -> { attribute, instance(button), show(instance), hide(instance) } or null
+    function tooltipApi() {
+        if (typeof window.bootstrap?.Tooltip?.getInstance === 'function') {
+            return {
+                attribute: 'data-bs-original-title',
+                instance: (button) => window.bootstrap.Tooltip.getInstance(button) || new window.bootstrap.Tooltip(button),
+                show: (instance) => instance.show(),
+                hide: (instance) => instance.hide(),
+            };
+        }
+
+        if (typeof window.jQuery?.fn?.tooltip === 'function') {
+            return {
+                attribute: 'data-original-title',
+                instance: (button) => {
+                    window.jQuery(button).tooltip();
+
+                    return window.jQuery(button).data('bs.tooltip');
+                },
+                show: (instance) => instance.show(),
+                hide: (instance) => instance.hide(),
+            };
+        }
+
+        return null;
+    }
+
+    function showFeedback(button, message) {
+        if (message === null) {
+            return;
+        }
+
+        const api = tooltipApi();
+
+        if (!api) {
+            if (!tooltipWarned) {
+                tooltipWarned = true;
+                console.warn(LOG_PREFIX + ' Bootstrap tooltip API not found, no copy feedback shown.');
+            }
+
+            return;
+        }
+
+        // Creating the instance first lets Bootstrap move the title into the working attribute.
+        const instance = api.instance(button);
+        const original = button.getAttribute(api.attribute);
+
+        button.setAttribute(api.attribute, message);
+        api.show(instance);
+
+        if (original === null) {
+            button.removeAttribute(api.attribute);
+        } else {
+            button.setAttribute(api.attribute, original);
+        }
+
+        clearTimeout(feedbackTimers.get(button));
+        feedbackTimers.set(button, setTimeout(() => api.hide(instance), FEEDBACK_DELAY));
+    }
+
+    function notify(button, type, text) {
+        button.dispatchEvent(new CustomEvent('buk-copy:' + type, { bubbles: true, detail: { text } }));
+    }
+
+    function copySucceeded(button, text) {
+        try {
+            showFeedback(button, button.getAttribute('data-buk-copy-success'));
+        } finally {
+            notify(button, 'success', text);
+        }
+    }
+
+    function copyFailed(button, text) {
+        try {
+            showFeedback(button, button.getAttribute('data-buk-copy-error'));
+        } finally {
+            notify(button, 'error', text);
+        }
+    }
+
+    function onBubbleClick(event) {
+        if (!(event.target instanceof Element) || event.defaultPrevented) {
+            return;
+        }
+
+        const button = event.target.closest('[data-buk-copy-text], [data-buk-copy-target]');
+
+        if (!button) {
+            return;
+        }
+
+        let text = button.getAttribute('data-buk-copy-text');
+
+        if (text === null) {
+            let target = null;
+
+            try {
+                target = document.querySelector(button.getAttribute('data-buk-copy-target'));
+            } catch (error) {
+                // Invalid selector: handled as a missing target.
+            }
+
+            if (target === null) {
+                copyFailed(button, null);
+
+                return;
+            }
+
+            text = target.matches('input, textarea, select') ? target.value : target.textContent;
+        }
+
+        if (!navigator.clipboard) {
+            copyFailed(button, text);
+
+            return;
+        }
+
+        navigator.clipboard.writeText(text).then(
+            () => copySucceeded(button, text),
+            () => copyFailed(button, text)
+        );
+    }
+
     document.addEventListener('click', onCaptureClick, true);
+    document.addEventListener('click', onBubbleClick);
 })();
