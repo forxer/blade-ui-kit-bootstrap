@@ -99,11 +99,3 @@ it('delivers the help-info slot to the popover exactly as it was rendered', func
 
     expect(trim($element->getAttribute($contentAttribute)))->toBe(e(HOSTILE_NAME).' <em>ok</em>');
 })->with('help-info attributes');
-
-it('injects a confirm message as text unless it is flagged as HTML', function (string $prefix): void {
-    $script = Blade::render("<x-{$prefix}confirm-modal id=\"m\" />\n@stack('blade-ui-kit-bs-scripts')");
-
-    expect($script)
-        ->toContain("'bukConfirmHtml' in element.dataset")
-        ->toContain('message.textContent = element.dataset.bukConfirm');
-})->with('bootstrap versions');

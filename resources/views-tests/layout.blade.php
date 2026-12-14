@@ -286,6 +286,6 @@
         });
     </script>
 
-    @stack('blade-ui-kit-bs-scripts')
+@bladeUiKitBsScripts
 </body>
 </html>

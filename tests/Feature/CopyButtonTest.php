@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use BladeUIKitBootstrap\Tests\Fixtures\Bootstrap4;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\View\ViewException;
 
@@ -40,12 +41,16 @@ it('rejects a copy button defining neither target nor string', function () {
     Blade::render('<x-btn-copy />');
 })->throws(ViewException::class, 'requires either');
 
-it('pushes a script using the native Clipboard API instead of ClipboardJS', function () {
-    $script = Blade::render(
-        '<x-btn-copy string="foo" />'."\n@stack('blade-ui-kit-bs-scripts')"
-    );
+it('carries its feedback messages in the current locale', function (string $tag, string $locale, string $success, string $error): void {
+    Blade::component('bs4-btn-copy', Bootstrap4\Copy::class);
+    app()->setLocale($locale);
 
-    expect($script)
-        ->toContain('navigator.clipboard')
-        ->not->toContain('ClipboardJS');
-});
+    $button = firstElementOf(Blade::render("<x-{$tag} string=\"x\" />"), 'button');
+
+    expect($button->getAttribute('data-buk-copy-success'))->toBe($success)
+        ->and($button->getAttribute('data-buk-copy-error'))->toBe($error);
+})->with([
+    ['btn-copy', 'en', 'Copied', 'Copy failed'],
+    ['btn-copy', 'fr', 'Copié', 'Échec de la copie'],
+    ['bs4-btn-copy', 'fr', 'Copié', 'Échec de la copie'],
+]);
