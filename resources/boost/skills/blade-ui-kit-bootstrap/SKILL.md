@@ -118,8 +118,19 @@ Enregistrement dans `config/blade-ui-kit-bootstrap.php` :
 ```blade
 @stack('blade-ui-kit-bs-styles')    {{-- dans <head> --}}
 @stack('blade-ui-kit-bs-html')      {{-- avant </body> --}}
-@stack('blade-ui-kit-bs-scripts')   {{-- avant </body> --}}
+@bladeUiKitBsScripts                {{-- avant </body> --}}
 ```
+
+La directive `@bladeUiKitBsScripts` remplace `@stack('blade-ui-kit-bs-scripts')` : elle rend une balise
+`<script>` vers une route du package (cache navigateur d'un an, URL à empreinte), toujours présente, donc
+un composant apparu après le premier rendu (Livewire, fragment AJAX) fonctionne. Nécessaire dans ce cas.
+Sans elle, les composants poussent le même script, en ligne, dans la pile `blade-ui-kit-bs-scripts` :
+rien ne change pour une application qui ne la pose pas. Après une mise à jour du package, reconstruire le
+cache des routes (`php artisan route:cache`) ; tant que la route est inconnue, la directive écrit le
+script en ligne.
+
+Confirmation (`data-buk-confirm`) : redemandée à chaque clic, « Oui » ferme la modale. Elle annule
+l'action par défaut du navigateur et rien d'autre : elle ne retient pas un `wire:click`.
 
 ## Config keys
 
@@ -151,8 +162,11 @@ Les valeurs contraintes (`variant`, `size`, `type`, méthode HTTP, taille de mod
 `data-buk-copy-target`/`data-buk-copy-text` et un listener délégué sur `document` — aucune
 dépendance JS externe, fonctionne avec les boutons injectés après coup (Livewire). Nécessite un
 contexte sécurisé (HTTPS ou `localhost`). Émet les `CustomEvent` `buk-copy:success` /
-`buk-copy:error` (`event.detail.text`). Pour une vue livrée en fragment AJAX (modale chargée à la
-demande), terminer la vue par `@stack('blade-ui-kit-bs-scripts')` — le script est idempotent.
+`buk-copy:error` (`event.detail.text`). Les messages de retour sont dans les attributs
+`data-buk-copy-success` et `data-buk-copy-error` du bouton (traduits au rendu), et la bulle se ferme
+seule après 2 secondes. Pour une vue livrée en fragment AJAX (modale chargée à la demande), la directive
+dans le layout suffit ; sans elle, terminer la vue par `@stack('blade-ui-kit-bs-scripts')` (le script
+est idempotent).
 
 ## Règles
 

@@ -205,7 +205,24 @@ The config file (`config/blade-ui-kit-bootstrap.php`) supports:
 Components use Laravel's Blade stacks for additional assets:
 - `blade-ui-kit-bs-styles` - Additional CSS
 - `blade-ui-kit-bs-html` - Additional HTML (e.g., modal markup)
-- `blade-ui-kit-bs-scripts` - JavaScript
+
+JavaScript is loaded by the `@bladeUiKitBsScripts` layout directive (see "Script" below). The
+`blade-ui-kit-bs-scripts` stack remains as the fallback for an application whose layout does not use the
+directive: the components push the script to it, inline.
+
+### Script
+
+- **Location:** `resources/js/blade-ui-kit-bootstrap.js`, the only JavaScript of the package (confirm modal and copy
+  button). A plain hand-written script, delivered as is: no compilation, no minification, no translated
+  text (the copy messages travel in `data-buk-copy-success` and `data-buk-copy-error`).
+- **Output:** `BladeUIKitBootstrap\Scripts` is the single source of the HTML written for the script:
+  `tag()`, `inline()`, and `render()` (the tag when the router knows the `blade-ui-kit-bs.script` route,
+  the inline script otherwise). The directive compiles to a call to it, never to a frozen URL.
+- **Route:** `routes/script.php`, served by `ScriptController`, no middleware (no session, no cookie).
+- **Stack:** the views push the script **inline** (`Scripts::inline()`) with `@pushOnce`, never the tag:
+  an application without the directive must not depend on a request.
+- **Tests:** `npm test` (`node --test` and jsdom, in `tests/js`) proves the behaviour; it is not part of
+  `composer test`. The guards kept in the PHP suite are in `tests/Unit/ScriptFileTest.php`.
 
 ### Laravel Boost Assets
 

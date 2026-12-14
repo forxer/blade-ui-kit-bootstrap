@@ -24,17 +24,17 @@ Blade Stacks
 
 Some components require additional styles and/or additional HTML and/or additional Javascript. For this we have chosen to use a basic feature of Laravel: [Blade stacks](https://laravel.com/docs/blade#stacks).
 
-So you must add 3 Blade stacks in your templates/views, typically in a layout view :
+So you must add 2 Blade stacks and 1 Blade directive in your templates/views, typically in a layout view :
 
 - `@stack('blade-ui-kit-bs-styles')`
 - `@stack('blade-ui-kit-bs-html')`
-- `@stack('blade-ui-kit-bs-scripts')`
+- `@bladeUiKitBsScripts`
 
 Place the `@stack('blade-ui-kit-bs-styles')` stack call right before your closing </head> tag and after styles from libraries like Livewire.
 
 Place the `@stack('blade-ui-kit-bs-html')` stack call right before your scripts tags and other libraries like Livewire.
 
-Place the `@stack('blade-ui-kit-bs-scripts')` stack call right before your closing </body> tag and after scripts from libraries like Livewire.
+Place the `@bladeUiKitBsScripts` directive right before your closing </body> tag and after scripts from libraries like Livewire. It replaces the `@stack('blade-ui-kit-bs-scripts')` stack call that earlier versions asked for.
 
 For example like this:
 
@@ -56,14 +56,31 @@ For example like this:
 
     @livewireScripts
     <script src="{{ mix('assets/js/app.js') }}"></script>
-    @stack('blade-ui-kit-bs-scripts')
+    @bladeUiKitBsScripts
 </body>
 </html>
 ```
 
+### Script loading
+
+The confirmation modal and the copy button share one JavaScript file, hand-written and delivered as is: no compilation, no dependency, no translated text. It does not depend on any loading order, and it only looks for Bootstrap and jQuery when a button is clicked.
+
+| Your layout | Result |
+|---|---|
+| The `@bladeUiKitBsScripts` directive (recommended) | The script tag is always in the page, so a component that appears later (Livewire, AJAX fragment) works |
+| The `blade-ui-kit-bs-scripts` stack only | The first component that needs the script pushes it, inline, once. The script is in the page only if the first render contains such a component |
+| The directive and the stack | The script reaches the page twice when a component pushed it (the tag and the inline script), and runs once |
+| Neither | No script: the confirmation and the copy button do nothing |
+
+The directive renders a `<script>` tag that points to a route of the package (`GET /blade-ui-kit-bs/script`, named `blade-ui-kit-bs.script`). The browser caches the response for a year: the URL carries a fingerprint (`?id=...`) that changes with the file, so a package update is fetched again. The route has no middleware, so it sets no cookie and works without a session.
+
+The route cache must know this route. After updating the package, run `php artisan route:cache` (or `php artisan optimize`). While the router does not know the route, the directive writes the script inline: nothing breaks, but the page loses the browser cache.
+
 ### Views delivered as AJAX fragments
 
-The stacks above are rendered by your layout, so they only contain what the initial page render pushed. When a view using components is fetched through AJAX and injected into the page (a modal body loaded on demand, for example), its pushed scripts never reach the layout stack: end the fragment view with the stack call so the scripts travel with the injected HTML.
+With the directive in your layout, a fragment has nothing to carry: the script is already in the page, whichever components the fragment contains.
+
+Without the directive, the stack is rendered by your layout and only contains what the initial page render pushed. When a view using components is fetched through AJAX and injected into the page (a modal body loaded on demand, for example), its pushed script never reaches the layout stack: end the fragment view with the stack call so the script travels with the injected HTML.
 
 ```blade
 {{-- resources/views/some/fragment.blade.php --}}
@@ -73,7 +90,7 @@ The stacks above are rendered by your layout, so they only contain what the init
 @stack('blade-ui-kit-bs-scripts')
 ```
 
-Most libraries used to inject HTML (jQuery's `html()`, for example) execute the embedded `<script>` tags. The package scripts are written to be idempotent, so loading the same fragment several times does not register duplicate listeners.
+Most libraries used to inject HTML (jQuery's `html()`, for example) execute the embedded `<script>` tags. The package script is written to be idempotent, so loading it several times does not register duplicate listeners.
 
 Locales
 -------

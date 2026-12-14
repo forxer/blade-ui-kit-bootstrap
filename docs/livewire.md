@@ -70,6 +70,11 @@ The `action` attribute of `form` is optional when the tag carries a `wire:submit
 </x-form>
 ```
 
+Layout
+------
+
+Put the `@bladeUiKitBsScripts` directive in your layout (see [Installation](./installation.md#blade-stacks)) as soon as a component of the package can appear in a Livewire render. Livewire inserts HTML after the first render: a script pushed to a stack by a component that was not part of the initial page would never reach the browser. The directive always puts the script in the page, so the confirmation and the copy button work on those components.
+
 Published views
 ---------------
 
@@ -78,4 +83,7 @@ An application that published the `forms/form` and `forms/inputs/textarea` views
 Not covered yet
 ---------------
 
-The buttons with `confirm`, `form-button` and the modals are not yet adapted to be rendered inside a Livewire component.
+The buttons with `confirm`, `form-button` and the modals are not yet adapted to be rendered inside a Livewire component:
+
+- `confirm` does not hold back a `wire:click`: the Livewire action runs on the first click, confirmed or not. The confirmation only cancels the browser's default action.
+- Inside a Livewire component, the confirmation modal is not rendered after the first render. A `confirm` button that appears then is blocked, with an error in the console, until its modal is in the page.

@@ -190,6 +190,14 @@ The `data-buk-confirm` attribute is plain text: the modal displays it as text, s
 
 To display HTML in the message, use the `confirm` attribute of the button components (see below). They write the message into `data-buk-confirm` themselves, encoded for the attribute, and flag it with `data-buk-confirm-html`: only a flagged message is injected as HTML. If you add `data-buk-confirm-html` by hand, the attribute must hold your HTML encoded for the attribute, e.g. `data-buk-confirm="{{ $html }}"` where `$html` is a plain string (an `HtmlString` would be written unencoded and the browser would decode your escaping away).
 
+A single delegated listener handles every element that carries `data-buk-confirm`, so an element added after the page load is confirmed too, provided its modal is in the page and your layout carries the `@bladeUiKitBsScripts` directive (see [Installation](./installation.md)). If the modal is missing, the click is cancelled and an error naming what is missing is logged to the console.
+
+Things to know about the confirmation:
+
+- It is asked again on every click, even when the page is not left (a copy button with a confirmation, a link opened in another tab).
+- "Yes" replays the click once and always closes the modal.
+- It cancels the browser's default action (following a link, submitting a form) and nothing else: the other click listeners of the element still run, including a Livewire `wire:click`. See [Livewire](./livewire.md#not-covered-yet).
+
 For this modal the title is not mandatory because it will have a default value from the embedded translations. But you can enter the title of your choice using the `title` attribute.
 
 This is the low level implementation but in the vast majority of cases it is even simpler to use the "[Confirm](./buttons/buttons.md#confirm)" attribute of button components.

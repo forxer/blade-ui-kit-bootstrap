@@ -14,6 +14,13 @@ CHANGELOG
   `wire:submit*` attribute. The form is then rendered without `method`, `action`, CSRF token nor
   method spoofing.
 - `livewire/livewire` is only suggested: nothing changes for an application without Livewire.
+- **A single script, served by the package**: the confirmation and copy scripts are now one
+  JavaScript file, loaded by the new `@bladeUiKitBsScripts` layout directive, which replaces
+  `@stack('blade-ui-kit-bs-scripts')`. With the directive, a component that appears after the
+  first render (Livewire, AJAX fragment) works. Without it nothing changes: the components still
+  push the script, inline, to the stack. See [Installation](docs/installation.md).
+- The copy button carries its feedback messages in `data-buk-copy-success` and
+  `data-buk-copy-error`.
 
 ### Changed
 
@@ -30,6 +37,14 @@ CHANGELOG
   Livewire sets the value.
 - Published views: publish `forms/form` and `forms/inputs/textarea` again to get the Livewire
   behaviour.
+- The confirmation is asked again on every click: the `data-confirmed` attribute is no longer
+  written nor read.
+- "Yes" closes the confirmation modal.
+- A `confirm` button added after page load is now handled. It asks for confirmation when its modal
+  is in the page; otherwise its default action is cancelled and an error is logged.
+- The copy feedback tooltip closes by itself after 2 seconds.
+- `askConfirm()` is kept as a function that does nothing.
+- Published views: publish `modals/confirm` and `buttons/actions/copy` again.
 
 ### Fixed
 
@@ -38,6 +53,10 @@ CHANGELOG
 - `checkbox` and `radio`: the `aria-describedby` attribute of an invalid field was written with
   encoded quotes, so it did not point to the error message. It now links the field to its
   `<x-error>`. Published views: publish `forms/inputs/checkbox` and `forms/inputs/radio` again.
+- Confirmation: cancelling several times and then confirming replayed the click once per attempt.
+- Copy button: the feedback tooltip showed the button title instead of the message when the
+  tooltip of the button was not initialised yet, and stayed on screen when the button was removed.
+- Copy button: without `bootstrap.Tooltip`, the `buk-copy:*` event was not dispatched.
 
 
 3.3.1 (2026-12-12)

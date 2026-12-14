@@ -14,6 +14,27 @@ the package views, there is nothing to do.
 Fields can carry `wire:model*` without a `name`, and `form` can carry `wire:submit*` without an
 `action`. See [Livewire](docs/livewire.md).
 
+### Scripts
+
+Nothing is required: without any change, the components push one inline script to the
+`blade-ui-kit-bs-scripts` stack, as before. Recommended:
+
+1. In your layout, replace `@stack('blade-ui-kit-bs-scripts')` with `@bladeUiKitBsScripts`. The
+   script is then always in the page, so a component that appears after the first render
+   (Livewire, AJAX fragment) works.
+2. Rebuild the route cache (`php artisan route:cache`, or `php artisan optimize`): the directive
+   points to a route of the package. While the router does not know it, the directive writes the
+   script inline.
+3. Once the directive is in the layout, remove `@stack('blade-ui-kit-bs-scripts')` from your
+   AJAX fragments.
+
+After updating the package, clear the compiled views (`php artisan view:clear`). Composer gives the
+package files the date of the release commit and Blade only recompiles a view whose source is
+newer than its compiled version, so a package view compiled before the update can keep pushing the
+old inline script next to the new one: both would handle the same click.
+
+See [Installation](docs/installation.md#script-loading).
+
 ### Published views
 
 Publish `forms/form` and `forms/inputs/textarea` again (or port the change) to get the Livewire
@@ -23,6 +44,11 @@ behaviour. With the old published views nothing breaks: the form keeps its full 
 Publish `forms/inputs/checkbox` and `forms/inputs/radio` again too: their `aria-describedby`
 attribute was written with encoded quotes and did not point to the error message. With the old
 published views the attribute stays broken, as it was.
+
+Publish `modals/confirm` and `buttons/actions/copy` again too (or port the change): they now push
+the script file instead of their own script. The old published views keep their inline script. It
+works alone, but next to the new one (the directive, or an unpublished view) both handle the same
+click.
 
 ### If you extend a field, `form`, `label` or `error`
 
@@ -38,6 +64,16 @@ published views the attribute stays broken, as it was.
   naming the component, where the container used to throw.
 - A field that already carried both `name` and `wire:model*` no longer reads the old input
   (`old()`): Livewire sets the value.
+- The confirmation is asked again on every click. It used to be asked once for a button that stays
+  in the page, because the script left a `data-confirmed` attribute on it. That attribute is no
+  longer written nor read.
+- "Yes" closes the confirmation modal, and a click on "Yes" is honoured once.
+- A `confirm` button added after the page load is now handled. When its modal is in the page it
+  asks for confirmation; otherwise its default action (link, form submission) is cancelled and an
+  error is logged to the console. It used to act without confirmation.
+- The tooltip of the copy button closes by itself after 2 seconds. It used to stay as long as the
+  button had the focus or the pointer.
+- `askConfirm()` is kept, but does nothing.
 
 
 From 3.2.x to 3.3.0

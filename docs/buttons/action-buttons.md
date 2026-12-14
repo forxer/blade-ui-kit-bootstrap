@@ -844,7 +844,7 @@ This will output the following HTML:
 
 A simple button to copy a string or the content of another element to the clipboard.
 
-This button uses the browser's native [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API) (`navigator.clipboard`); no external JavaScript library is required. A single delegated `click` listener handles all copy buttons, so buttons injected after page load (Livewire, modals) work out of the box.
+This button uses the browser's native [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API) (`navigator.clipboard`); no external JavaScript library is required. A single delegated `click` listener handles all copy buttons, so buttons injected after page load (Livewire, modals) work out of the box as long as your layout carries the `@bladeUiKitBsScripts` directive (see [Installation](../installation.md)).
 
 **Warning!** The Clipboard API is only available in a secure context: the page must be served over HTTPS (or from `localhost`). In a non-secure context, clicking the button displays the error tooltip.
 
@@ -866,7 +866,7 @@ Available attributes: [Text](./buttons.md#text), [Hide text](./buttons.md#hide-t
 This will output the following HTML:
 
 ```html
-<button class="btn btn-secondary" type="button" data-buk-copy-text="string to copy" data-bs-toggle="tooltip" title="Copy string to copy">
+<button class="btn btn-secondary" type="button" data-buk-copy-text="string to copy" data-buk-copy-success="Copied" data-buk-copy-error="Copy failed" data-bs-toggle="tooltip" title="Copy string to copy">
     Copy
 </button>
 ```
@@ -882,7 +882,7 @@ This will output the following HTML:
 
 ```html
 <input type="text" value="string to copy" id="element">
-<button class="btn btn-secondary" type="button" data-buk-copy-target="#element" data-bs-toggle="tooltip" title="Copy">
+<button class="btn btn-secondary" type="button" data-buk-copy-target="#element" data-buk-copy-success="Copied" data-buk-copy-error="Copy failed" data-bs-toggle="tooltip" title="Copy">
     Copy
 </button>
 ```
@@ -900,6 +900,14 @@ document.addEventListener('buk-copy:success', (event) => {
 });
 ```
 
+#### Feedback tooltip
+
+The button carries its two feedback messages, translated when the view is rendered, in the `data-buk-copy-success` and `data-buk-copy-error` attributes. The script itself contains no text, so a button added later in another language keeps the right message.
+
+After a copy attempt, the button shows the matching message in its Bootstrap tooltip, then the script closes that tooltip by itself after 2 seconds. A new click before the end restarts the delay. The tooltip is closed even if the button was removed from the page in the meantime.
+
+Without `bootstrap.Tooltip` (Bootstrap 5) or the jQuery `tooltip` plugin (Bootstrap 4), there is no tooltip, but the text is copied and the events are dispatched. A warning is logged to the console.
+
 #### Views delivered as AJAX fragments
 
-The copy script is pushed to the `blade-ui-kit-bs-scripts` stack, which is normally rendered by your layout. When copy buttons live in a view fetched through AJAX and injected into the page (a modal body for example), that layout stack is not part of the fragment: end the fragment view with `@stack('blade-ui-kit-bs-scripts')` so the script travels with it. The script is idempotent — its delegated listener is registered only once no matter how many times the fragment is loaded.
+The copy script is loaded by the `@bladeUiKitBsScripts` directive of your layout: with it, a copy button in an injected fragment works without anything else. Without the directive, the script is pushed to the `blade-ui-kit-bs-scripts` stack and the fragment must end with `@stack('blade-ui-kit-bs-scripts')`: see [Views delivered as AJAX fragments](../installation.md#views-delivered-as-ajax-fragments) in the installation page. The script is idempotent: its delegated listener is registered only once no matter how many times the fragment is loaded.
