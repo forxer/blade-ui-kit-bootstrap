@@ -50,7 +50,7 @@ class ServiceProvider extends BaseServiceProvider
                 $blade->component($component, $alias, $prefix);
             }
 
-            $blade->directive('bladeUiKitBsScripts', fn (): string => '<?php echo app('.Scripts::class.'::class)->render(); ?>');
+            $blade->directive('bladeUiKitBsScripts', fn (): string => '<?php echo app(\\'.Scripts::class.'::class)->render(); ?>');
         });
     }
 

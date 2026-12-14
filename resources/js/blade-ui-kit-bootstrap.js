@@ -10,6 +10,9 @@
         return;
     }
     window.__bukScript = true;
+    // The copy script of the previous versions (published or stale compiled views) checks this flag
+    // and then registers no listener of its own: a click is not copied and dispatched twice.
+    window.__bukCopyListener = true;
 
     const LOG_PREFIX = '[blade-ui-kit-bootstrap]';
 
@@ -176,6 +179,13 @@
         return null;
     }
 
+    function warnNoTooltip() {
+        if (!tooltipWarned) {
+            tooltipWarned = true;
+            console.warn(LOG_PREFIX + ' Bootstrap tooltip API not found, no copy feedback shown.');
+        }
+    }
+
     function showFeedback(button, message) {
         if (message === null) {
             return;
@@ -184,16 +194,20 @@
         const api = tooltipApi();
 
         if (!api) {
-            if (!tooltipWarned) {
-                tooltipWarned = true;
-                console.warn(LOG_PREFIX + ' Bootstrap tooltip API not found, no copy feedback shown.');
-            }
+            warnNoTooltip();
 
             return;
         }
 
         // Creating the instance first lets Bootstrap move the title into the working attribute.
         const instance = api.instance(button);
+
+        if (!instance) {
+            warnNoTooltip();
+
+            return;
+        }
+
         const original = button.getAttribute(api.attribute);
 
         button.setAttribute(api.attribute, message);

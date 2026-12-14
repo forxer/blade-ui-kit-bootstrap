@@ -182,3 +182,40 @@ test('handles a button added after the script ran, and runs once when loaded twi
 
     assert.deepEqual(app.clipboard.written, ['hello']);
 });
+
+test('bootstrap 4: a missing tooltip instance counts as a missing API, warning once', async () => {
+    const app = boot({ body: button(), bootstrap: 4 });
+    const seen = events(app);
+    app.window.jQuery.fn.data = () => undefined; // Bootstrap 5 behind jQuery: no 'bs.tooltip' data
+
+    app.click('#copy');
+    app.click('#copy');
+    await app.flush();
+
+    assert.deepEqual(app.clipboard.written, ['hello', 'hello']);
+    assert.equal(seen.length, 2);
+    assert.equal(app.console.warnings.length, 1);
+    assert.match(app.console.warnings[0], /^\[blade-ui-kit-bootstrap\]/);
+});
+
+test('the copy script of the previous versions does not register a second listener', async () => {
+    const app = boot({ body: button() });
+    app.window.eval(`
+        window.oldListenerCalls = 0;
+        (function () {
+            if (window.__bukCopyListener) {
+                return;
+            }
+            window.__bukCopyListener = true;
+            document.addEventListener('click', () => { window.oldListenerCalls++; });
+        })();
+    `);
+    const seen = events(app);
+
+    app.click('#copy');
+    await app.flush();
+
+    assert.equal(app.window.oldListenerCalls, 0);
+    assert.deepEqual(app.clipboard.written, ['hello']);
+    assert.equal(seen.length, 1);
+});

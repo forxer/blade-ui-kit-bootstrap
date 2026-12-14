@@ -286,6 +286,6 @@
         });
     </script>
 
-@bladeUiKitBsScripts
+    @bladeUiKitBsScripts
 </body>
 </html>

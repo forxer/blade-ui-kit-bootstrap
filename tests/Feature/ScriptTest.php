@@ -47,14 +47,14 @@ it('compiles the directive to a call, not to a tag', function (): void {
 it('renders a tag carrying the fingerprint of the file', function (): void {
     $fingerprint = substr(md5_file(SCRIPT_FILE), 0, 8);
 
-    expect(trim(Blade::render('@bladeUiKitBsScripts')))
+    expect(trim(Blade::render('@bladeUiKitBsScripts', [], true)))
         ->toBe('<script src="'.e(route(Scripts::ROUTE_NAME, ['id' => $fingerprint])).'"></script>');
 });
 
 it('writes the script inline when the router does not know the route', function (): void {
     Route::setRoutes(new RouteCollection());
 
-    expect(trim(Blade::render('@bladeUiKitBsScripts')))
+    expect(trim(Blade::render('@bladeUiKitBsScripts', [], true)))
         ->toBe('<script>'.file_get_contents(SCRIPT_FILE).'</script>');
 });
 
