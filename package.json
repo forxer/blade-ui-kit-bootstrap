@@ -1,0 +1,9 @@
+{
+    "private": true,
+    "scripts": {
+        "test": "node --test 'tests/js/*.test.mjs'"
+    },
+    "devDependencies": {
+        "jsdom": "31.0.1"
+    }
+}

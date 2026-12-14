@@ -4,3 +4,6 @@
 /CLAUDE.md          export-ignore
 /pint.json          export-ignore
 /rector.php         export-ignore
+/package.json       export-ignore
+/package-lock.json  export-ignore
+/tests/js           export-ignore
